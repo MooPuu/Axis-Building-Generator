@@ -1,0 +1,680 @@
+﻿<Window x:Class="AxisBuildingGenerator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Axis Building Generator - Native 3D Procedural Studio" 
+        Height="880" Width="1440" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#121418" Foreground="#E0E4EB">
+
+    <Window.Resources>
+        <!-- Modern Dark Architectural Theme Resources -->
+        <SolidColorBrush x:Key="PanelBackground" Color="#181B20" />
+        <SolidColorBrush x:Key="PanelBorder" Color="#262A32" />
+        <SolidColorBrush x:Key="AccentColor" Color="#0098FF" />
+        <SolidColorBrush x:Key="AccentHover" Color="#00B4FF" />
+        <SolidColorBrush x:Key="InputBackground" Color="#20242C" />
+        <SolidColorBrush x:Key="TextPrimary" Color="#E5EAF2" />
+        <SolidColorBrush x:Key="TextSecondary" Color="#8B94A5" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="0,2,0,2" />
+        </Style>
+
+        <Style TargetType="Slider">
+            <Setter Property="TickPlacement" Value="None" />
+            <Setter Property="Foreground" Value="{StaticResource AccentColor}" />
+            <Setter Property="Margin" Value="0,2,0,8" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource InputBackground}" />
+            <Setter Property="Foreground" Value="#121418" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorder}" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Margin" Value="0,2,0,10" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#222730" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#007ACC" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#0098FF" />
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource AccentColor}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Padding" Value="10" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" Name="rowHeader" /> <!-- Header Toolbar -->
+            <RowDefinition Height="*" />                   <!-- Main Work Area (Left Panels, Viewport, Right Panels) -->
+            <RowDefinition Height="30" Name="rowStatus" />  <!-- Status Bar -->
+        </Grid.RowDefinitions>
+
+        <!-- TOP TOOLBAR -->
+        <Border Grid.Row="0" Name="pnlHeader" Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}" BorderThickness="0,0,0,1" Padding="14,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Brand & Logo -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="AXIS" FontWeight="Bold" FontSize="18" Foreground="{StaticResource AccentColor}" VerticalAlignment="Center" />
+                    <TextBlock Text=" BUILDING GENERATOR" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="4,0,12,0" />
+                    <Border Background="#232832" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                        <TextBlock Text="NATIVE PRO" FontSize="10" FontWeight="Bold" Foreground="#00D0FF" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Center Quick Controls -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Name="btnUndo" Click="OnUndoClicked" Margin="3,0" Padding="8,5" ToolTip="Undo (Ctrl+Z)">
+                        <TextBlock Text="↶ Undo" />
+                    </Button>
+                    <Button Name="btnRedo" Click="OnRedoClicked" Margin="3,0" Padding="8,5" ToolTip="Redo (Ctrl+Y)">
+                        <TextBlock Text="↷ Redo" />
+                    </Button>
+                    <Button Name="btnRandomize" Click="OnRandomizeClicked" Margin="3,0" Padding="9,5">
+                        <TextBlock Text="🎲 Randomize" />
+                    </Button>
+                    <Button Name="btnResetDefaults" Click="OnResetDefaultsClicked" Margin="3,0" Padding="9,5">
+                        <TextBlock Text="↺ Reset" />
+                    </Button>
+                    <Button Name="btnLoadPreset" Click="OnLoadPresetClicked" Margin="3,0" Padding="8,5" ToolTip="Load Preset (.axis.json)">
+                        <TextBlock Text="📂 Load" />
+                    </Button>
+                    <Button Name="btnSavePreset" Click="OnSavePresetClicked" Margin="3,0" Padding="8,5" ToolTip="Save Preset (.axis.json)">
+                        <TextBlock Text="💾 Preset" />
+                    </Button>
+                    <Button Name="btnToggleUI" Click="OnToggleUIClicked" Margin="3,0" Padding="9,5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⛶ " Foreground="#00D0FF" FontWeight="Bold" />
+                            <TextBlock Name="txtToggleUI" Text="Full View (Tab)" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Right Export Buttons -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Name="btnExportObj" Click="OnExportObjClicked" Margin="3,0" Style="{StaticResource PrimaryButton}" Padding="10,5">
+                        <TextBlock Text="💾 Export OBJ" />
+                    </Button>
+                    <Button Name="btnExportGlb" Click="OnExportGlbClicked" Margin="3,0" Style="{StaticResource PrimaryButton}" Padding="10,5">
+                        <TextBlock Text="📦 Export GLB / glTF" />
+                    </Button>
+                    <Button Name="btnBatchExport" Click="OnBatchExportClicked" Margin="3,0" Padding="9,5" ToolTip="Generate &amp; Export 5 Seed Variations as GLB">
+                        <TextBlock Text="🗂 Batch (5x)" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN 3-COLUMN WORK AREA -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="310" MinWidth="260" MaxWidth="420" Name="colLeft" /> <!-- Left Inspector -->
+                <ColumnDefinition Width="*" MinWidth="300" />                                  <!-- Center 3D Viewport -->
+                <ColumnDefinition Width="320" MinWidth="260" MaxWidth="420" Name="colRight" /> <!-- Right Inspector -->
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT PANEL: FOOTPRINT & MASSING -->
+            <Border Grid.Column="0" Name="pnlLeft" Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="14">
+                    <StackPanel>
+                        <!-- Footprint Shape -->
+                        <GroupBox Header="FOOTPRINT &amp; GEOMETRY">
+                            <StackPanel>
+                                <Label Content="Base Footprint Shape:" />
+                                <ComboBox Name="cbFootprintShape" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Rectangle" IsSelected="True" />
+                                    <ComboBoxItem Content="L-Shape" />
+                                    <ComboBoxItem Content="U-Shape" />
+                                    <ComboBoxItem Content="T-Shape" />
+                                    <ComboBoxItem Content="Courtyard" />
+                                    <ComboBoxItem Content="Cross / Plus (+)" />
+                                    <ComboBoxItem Content="H-Shape" />
+                                    <ComboBoxItem Content="Flatiron (Trapezoid)" />
+                                    <ComboBoxItem Content="Hexagon" />
+                                    <ComboBoxItem Content="Octagon" />
+                                    <ComboBoxItem Content="Chamfered Corner" />
+                                    <ComboBoxItem Content="Custom Polygon (2D Sketch)" />
+                                </ComboBox>
+                                <Button Name="btnEditPolygon" Click="OnEditCustomPolygonClicked" Margin="0,-4,0,8" Padding="6,4" Background="#1A2D42" BorderBrush="#0098FF">
+                                    <TextBlock Text="✏️ Draw Custom 2D Footprint..." Foreground="#00D0FF" FontSize="11" HorizontalAlignment="Center" />
+                                </Button>
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Width (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblWidth" Text="24.0" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slWidth" Minimum="10" Maximum="60" Value="24" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Depth (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblDepth" Text="18.0" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slDepth" Minimum="10" Maximum="50" Value="18" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Cutout Size (L/U/T):" />
+                                    <TextBlock Grid.Column="1" Name="lblCutout" Text="8.0" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slCutout" Minimum="3" Maximum="25" Value="8" ValueChanged="OnParameterChanged" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Massing & Stories -->
+                        <GroupBox Header="MASSING &amp; FLOORS">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Total Floors:" />
+                                    <TextBlock Grid.Column="1" Name="lblFloors" Text="8" FontWeight="Bold" Foreground="#00D0FF" />
+                                </Grid>
+                                <Slider Name="slFloors" Minimum="1" Maximum="40" Value="8" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Bay / Grid Width (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblBayWidth" Text="3.0" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slBayWidth" Minimum="2.0" Maximum="4.5" Value="3.0" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Ground Floor Height (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblGroundH" Text="4.5" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slGroundH" Minimum="3.0" Maximum="6.0" Value="4.5" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Upper Floor Height (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblUpperH" Text="3.5" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slUpperH" Minimum="2.8" Maximum="4.5" Value="3.5" ValueChanged="OnParameterChanged" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Setbacks & Terraces -->
+                        <GroupBox Header="STEPPED SETBACKS">
+                            <StackPanel>
+                                <CheckBox Name="chkEnableSetback" Content="Enable Stepped Setbacks" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,0,0,8" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Setback Start Floor:" />
+                                    <TextBlock Grid.Column="1" Name="lblSetbackStart" Text="6" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slSetbackStart" Minimum="2" Maximum="30" Value="6" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Setback Inset Depth (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblSetbackDepth" Text="3.0" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slSetbackDepth" Minimum="1.0" Maximum="8.0" Value="3.0" ValueChanged="OnParameterChanged" />
+
+                                <CheckBox Name="chkBalconies" Content="Generate Exterior Balconies" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,6,0,4" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Facade & Window Architecture -->
+                        <GroupBox Header="FACADE &amp; BALCONY STYLES">
+                            <StackPanel>
+                                <Label Content="Window Architectural Style:" />
+                                <ComboBox Name="cbWindowStyle" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Style Auto (Theme-Based)" IsSelected="True" />
+                                    <ComboBoxItem Content="Georgian Sash (6-Over-6)" />
+                                    <ComboBoxItem Content="Modern Ribbon Glazing" />
+                                    <ComboBoxItem Content="Romanesque Arched Portal" />
+                                    <ComboBoxItem Content="Industrial Loft Multi-Pane" />
+                                    <ComboBoxItem Content="French Juliet Balcony Window" />
+                                    <ComboBoxItem Content="Deep Reveal Brutalist" />
+                                    <ComboBoxItem Content="Louvered Wooden Shutters" />
+                                </ComboBox>
+
+                                <Label Content="Balcony Architectural Style:" />
+                                <ComboBox Name="cbBalconyStyle" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Style Auto (Theme-Based)" IsSelected="True" />
+                                    <ComboBoxItem Content="Modern Cantilever Glass" />
+                                    <ComboBoxItem Content="Wrought-Iron Filigree" />
+                                    <ComboBoxItem Content="Carved Classical Stone" />
+                                    <ComboBoxItem Content="Industrial Steel Grate" />
+                                    <ComboBoxItem Content="Nordic Timber Balustrade" />
+                                </ComboBox>
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Balcony Density / Frequency:" />
+                                    <TextBlock Grid.Column="1" Name="lblBalconyDensity" Text="40%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slBalconyDensity" Minimum="0.1" Maximum="1.0" Value="0.4" ValueChanged="OnParameterChanged" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Ground Entrance & Safety Escapes -->
+                        <GroupBox Header="ENTRANCES &amp; SAFETY ESCAPES">
+                            <StackPanel>
+                                <Label Content="Ground Entrance Style:" />
+                                <ComboBox Name="cbEntranceStyle" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Style Auto (Theme-Based)" IsSelected="True" />
+                                    <ComboBoxItem Content="Classical Portico (Columns &amp; Pediment)" />
+                                    <ComboBoxItem Content="Modern Revolving Glass Entry" />
+                                    <ComboBoxItem Content="Commercial Retail Storefront" />
+                                    <ComboBoxItem Content="Industrial Roll-Up Dock" />
+                                    <ComboBoxItem Content="Recessed Porch with Steps" />
+                                </ComboBox>
+
+                                <Label Content="Safety Fire Escape / Ladder:" />
+                                <ComboBox Name="cbSafetyLadder" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="None" />
+                                    <ComboBoxItem Content="Classic NYC Fire Escape" IsSelected="True" />
+                                    <ComboBoxItem Content="Vertical Caged Safety Ladder" />
+                                    <ComboBoxItem Content="Industrial Exterior Stairs" />
+                                </ComboBox>
+
+                                <Label Content="Ladder Facade Placement:" />
+                                <ComboBox Name="cbLadderPlacement" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Rear Facade" IsSelected="True" />
+                                    <ComboBoxItem Content="Left Side Facade" />
+                                    <ComboBoxItem Content="Right Side Facade" />
+                                </ComboBox>
+
+                                <CheckBox Name="chkGroundArcade" Content="Ground Floor Arcade Colonnade" IsChecked="False" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,2,0,3" />
+                                <CheckBox Name="chkSecondaryEntrances" Content="Secondary Rear Service Doors" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,0,0,3" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Streetscape & Urban Context -->
+                        <GroupBox Header="STREETSCAPE &amp; SIDEWALK">
+                            <StackPanel>
+                                <CheckBox Name="chkEnableSidewalk" Content="Generate Sidewalk, Lamps &amp; Signs" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,0,0,6" />
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Sidewalk Width (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblSidewalkWidth" Text="3.2" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slSidewalkWidth" Minimum="1.5" Maximum="6.0" Value="3.2" ValueChanged="OnParameterChanged" />
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- CENTER: HARDWARE-ACCELERATED 3D VIEWPORT -->
+            <Border Grid.Column="1" Background="#141619" ClipToBounds="True">
+                <Grid>
+                    <!-- Embedded WebView2 WebGL 3D Viewport Control -->
+                    <wv2:WebView2 Name="webView" />
+
+                    <!-- Floating Toggle UI / Full Viewport Overlay Button -->
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0" Background="#DD16181D" BorderBrush="#2A303C" BorderThickness="1" CornerRadius="6" Padding="4">
+                        <Button Name="btnFloatingToggle" Click="OnToggleUIClicked" Background="Transparent" BorderThickness="0" Padding="8,4" Cursor="Hand">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Name="txtFloatingIcon" Text="⛶ " Foreground="#00D0FF" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" />
+                                <TextBlock Name="txtFloatingLabel" Text="Toggle UI (Tab)" Foreground="#E5EAF2" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT PANEL: STYLES, ROOFTOP & WEATHER -->
+            <Border Grid.Column="2" Name="pnlRight" Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}" BorderThickness="1,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="14">
+                    <StackPanel>
+                        <!-- Architectural Style Selection -->
+                        <GroupBox Header="ARCHITECTURAL STYLE">
+                            <StackPanel>
+                                <Label Content="Active Style Preset:" />
+                                <ComboBox Name="cbStyle" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Modern Commercial High-Rise" IsSelected="True" />
+                                    <ComboBoxItem Content="European Historic / Classical" />
+                                    <ComboBoxItem Content="Kowloon Dense Urban" />
+                                    <ComboBoxItem Content="Industrial Brick" />
+                                    <ComboBoxItem Content="Japanese Minka" />
+                                    <ComboBoxItem Content="Nordic Timber" />
+                                    <ComboBoxItem Content="Art Deco / Manhattan 1930s" />
+                                    <ComboBoxItem Content="Cyberpunk Neo-Tokyo" />
+                                    <ComboBoxItem Content="Parisian Haussmann" />
+                                    <ComboBoxItem Content="Brutalist Concrete" />
+                                    <ComboBoxItem Content="Futuristic Diagrid" />
+                                    <ComboBoxItem Content="Victorian Townhouse" />
+                                </ComboBox>
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Random Variation Seed:" />
+                                    <TextBlock Grid.Column="1" Name="lblSeed" Text="1337" FontWeight="Bold" Foreground="#00D0FF" />
+                                </Grid>
+                                <Slider Name="slSeed" Minimum="1000" Maximum="9999" Value="1337" ValueChanged="OnParameterChanged" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Building Condition & Environmental Decay -->
+                        <GroupBox Header="BUILDING CONDITION &amp; DECAY">
+                            <StackPanel>
+                                <Label Content="Building Condition State:" />
+                                <ComboBox Name="cbCondition" SelectionChanged="OnConditionChanged">
+                                    <ComboBoxItem Content="🏢 Normal / Restored Condition" IsSelected="True" />
+                                    <ComboBoxItem Content="🏚️ Abandoned / Dilapidated" />
+                                    <ComboBoxItem Content="☣️ Post-Apocalyptic / Ruin" />
+                                </ComboBox>
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Decay &amp; Overgrowth Level:" />
+                                    <TextBlock Grid.Column="1" Name="lblDecayLevel" Text="60%" FontWeight="Bold" Foreground="#FFA500" />
+                                </Grid>
+                                <Slider Name="slDecayLevel" Minimum="0.1" Maximum="1.0" Value="0.6" ValueChanged="OnParameterChanged" />
+
+                                <CheckBox Name="chkBoardedWindows" Content="Boarded Windows &amp; Broken Glass" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,4,0,2" />
+                                <CheckBox Name="chkOvergrownIvy" Content="Climbing Ivy &amp; Wild Vegetation" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,2,0,2" />
+                                <CheckBox Name="chkStructuralDamage" Content="Rooftop Collapse &amp; Rubble Breaches" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,2,0,4" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Mesh Detail & PBR Textures -->
+                        <GroupBox Header="QUALITY &amp; PBR TEXTURES">
+                            <StackPanel>
+                                <Label Content="Mesh Detail / Poly Level:" />
+                                <ComboBox Name="cbMeshQuality" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Game-Ready (Optimized LOD)" />
+                                    <ComboBoxItem Content="Low Poly (Stylized)" />
+                                    <ComboBoxItem Content="Medium Poly (Standard)" IsSelected="True" />
+                                    <ComboBoxItem Content="High Poly (ArchViz Detail)" />
+                                </ComboBox>
+
+                                <Label Content="PBR Texture Preset:" />
+                                <ComboBox Name="cbTexturePreset" SelectionChanged="OnTexturePresetChanged">
+                                    <ComboBoxItem Content="Style Auto (Theme-Based)" IsSelected="True" />
+                                    <ComboBoxItem Content="Red Factory Brick (Poly Haven)" />
+                                    <ComboBoxItem Content="Concrete Facade Panels (Poly Haven)" />
+                                    <ComboBoxItem Content="Architectural Tiles (Poly Haven)" />
+                                    <ComboBoxItem Content="Limestone Plaster (Poly Haven)" />
+                                    <ComboBoxItem Content="Weathered Wood Planks (Poly Haven)" />
+                                    <ComboBoxItem Content="Ceramic Roof Tiles (Poly Haven)" />
+                                    <ComboBoxItem Content="🎨 Custom Uploaded PBR" />
+                                </ComboBox>
+
+                                <Label Content="Texture Quality / Resolution:" />
+                                <ComboBox Name="cbTextureQuality" SelectionChanged="OnTextureQualityChanged">
+                                    <ComboBoxItem Content="Low Quality (512px / Fast)" />
+                                    <ComboBoxItem Content="Medium Quality (1K PBR)" IsSelected="True" />
+                                    <ComboBoxItem Content="High Quality (2K PBR)" />
+                                    <ComboBoxItem Content="Ultra Quality (4K PBR)" />
+                                </ComboBox>
+
+                                <Button Name="btnUploadTexture" Click="OnUploadCustomTextureClicked" Margin="0,8,0,2" Padding="8,6" Background="#1A2D42" BorderBrush="#00D0FF">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="📁 " Foreground="#00D0FF" FontWeight="Bold" />
+                                        <TextBlock Text="Upload Custom PBR Texture..." Foreground="#FFFFFF" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock Name="txtCustomTextureInfo" Text="Custom Map: None loaded" FontSize="11" Foreground="#88A0B8" Margin="2,0,0,6" TextTrimming="CharacterEllipsis" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Texture Tiling Scale:" />
+                                    <TextBlock Grid.Column="1" Name="lblTexTiling" Text="1.0x" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slTexTiling" Minimum="0.25" Maximum="3.0" Value="1.0" ValueChanged="OnParameterChanged" />
+
+                                <Label Content="Facade Color Tint:" />
+                                <ComboBox Name="cbWallTint" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Native Texture (No Tint)" IsSelected="True" />
+                                    <ComboBoxItem Content="Warm Limestone Cream" />
+                                    <ComboBoxItem Content="Terracotta Clay" />
+                                    <ComboBoxItem Content="Slate Architectural Charcoal" />
+                                    <ComboBoxItem Content="Moss Patina Green" />
+                                    <ComboBoxItem Content="Cyber Midnight Blue" />
+                                </ComboBox>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Roof & Parapets -->
+                        <GroupBox Header="ROOF &amp; MECHANICALS">
+                            <StackPanel>
+                                <Label Content="Roof Geometry Type:" />
+                                <ComboBox Name="cbRoofType" SelectionChanged="OnParameterChanged">
+                                    <ComboBoxItem Content="Flat with Parapet &amp; Drainage" IsSelected="True" />
+                                    <ComboBoxItem Content="Pitched Gable Roof" />
+                                    <ComboBoxItem Content="Pitched Hip Roof" />
+                                    <ComboBoxItem Content="Parisian Mansard Zinc Roof" />
+                                    <ComboBoxItem Content="Art Deco Stepped Spire Crown" />
+                                    <ComboBoxItem Content="Rooftop Garden Terrace &amp; Pergola" />
+                                    <ComboBoxItem Content="Skylight Atrium &amp; Helipad" />
+                                </ComboBox>
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Parapet Wall Height (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblParapetH" Text="1.1" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slParapetH" Minimum="0.4" Maximum="2.5" Value="1.1" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Pitched Roof Overhang (m):" />
+                                    <TextBlock Grid.Column="1" Name="lblRoofOverhang" Text="0.4" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slRoofOverhang" Minimum="0.0" Maximum="1.6" Value="0.4" ValueChanged="OnParameterChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Rooftop Equipment Density:" />
+                                    <TextBlock Grid.Column="1" Name="lblRooftopDensity" Text="60%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slRooftopDensity" Minimum="0.0" Maximum="1.0" Value="0.6" ValueChanged="OnParameterChanged" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Facade Props & Attachments -->
+                        <GroupBox Header="FACADE PROPS &amp; DOWNSPOUTS">
+                            <StackPanel>
+                                <CheckBox Name="chkWallProps" Content="Wall Attachments (AC, Dishes, Billboards)" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,0,0,4" />
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="Props Attachment Density:" />
+                                    <TextBlock Grid.Column="1" Name="lblPropsDensity" Text="50%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slPropsDensity" Minimum="0.0" Maximum="1.0" Value="0.5" ValueChanged="OnParameterChanged" />
+                                <CheckBox Name="chkDownspouts" Content="Corner Rainwater Downspouts" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnParameterChanged" Unchecked="OnParameterChanged" Margin="0,0,0,4" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Dynamic Environmental Weather -->
+                        <GroupBox Header="WEATHER &amp; ENVIRONMENT">
+                            <StackPanel>
+                                <Label Content="Time of Day / Sun Preset:" />
+                                <ComboBox Name="cbTimeOfDay" SelectionChanged="OnLightingChanged">
+                                    <ComboBoxItem Content="☀️ Daylight Studio" IsSelected="True" />
+                                    <ComboBoxItem Content="🌅 Golden Hour Sunset" />
+                                    <ComboBoxItem Content="☁️ Overcast Soft Sky" />
+                                    <ComboBoxItem Content="🌙 Night Neon City" />
+                                </ComboBox>
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="☀️ Sun Azimuth (°):" />
+                                    <TextBlock Grid.Column="1" Name="lblSunAzimuth" Text="42°" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slSunAzimuth" Minimum="0" Maximum="360" Value="42" ValueChanged="OnLightingChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="📐 Sun Elevation (°):" />
+                                    <TextBlock Grid.Column="1" Name="lblSunElevation" Text="52°" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slSunElevation" Minimum="8" Maximum="85" Value="52" ValueChanged="OnLightingChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="❄️ Snow Accumulation:" />
+                                    <TextBlock Grid.Column="1" Name="lblSnow" Text="0%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slSnow" Minimum="0.0" Maximum="1.0" Value="0.0" ValueChanged="OnWeatherSliderChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="🌧️ Rain / Surface Wetness:" />
+                                    <TextBlock Grid.Column="1" Name="lblRain" Text="0%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slRain" Minimum="0.0" Maximum="1.0" Value="0.0" ValueChanged="OnWeatherSliderChanged" />
+
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="⏳ Edge Wear &amp; Grunge:" />
+                                    <TextBlock Grid.Column="1" Name="lblWear" Text="20%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slWear" Minimum="0.0" Maximum="1.0" Value="0.2" ValueChanged="OnWeatherSliderChanged" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- Windows & Parallax Interiors -->
+                        <GroupBox Header="INTERIORS &amp; LIGHTING">
+                            <StackPanel>
+                                <CheckBox Name="chkInteriorParallax" Content="3D Parallax Lit Room Interiors" IsChecked="True" Foreground="{StaticResource TextPrimary}" Checked="OnWeatherSliderChanged" Unchecked="OnWeatherSliderChanged" Margin="0,0,0,6" />
+                                <Grid Margin="0,0,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Content="💡 Night Window Emission:" />
+                                    <TextBlock Grid.Column="1" Name="lblEmission" Text="65%" FontWeight="Bold" />
+                                </Grid>
+                                <Slider Name="slEmission" Minimum="0.0" Maximum="1.0" Value="0.65" ValueChanged="OnWeatherSliderChanged" />
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- BOTTOM STATUS BAR -->
+        <Border Grid.Row="2" Name="pnlStatus" Background="#101215" BorderBrush="{StaticResource PanelBorder}" BorderThickness="0,1,0,0" Padding="14,0">
+            <Grid VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="READY" Foreground="#00D0FF" FontWeight="Bold" FontSize="11" Margin="0,0,16,0" />
+                    <TextBlock Text="Vertices: " Foreground="{StaticResource TextSecondary}" FontSize="11" />
+                    <TextBlock Name="sbVertices" Text="0" FontWeight="SemiBold" FontSize="11" Margin="0,0,14,0" />
+                    <TextBlock Text="Triangles: " Foreground="{StaticResource TextSecondary}" FontSize="11" />
+                    <TextBlock Name="sbTriangles" Text="0" FontWeight="SemiBold" FontSize="11" Margin="0,0,14,0" />
+                    <TextBlock Text="Height: " Foreground="{StaticResource TextSecondary}" FontSize="11" />
+                    <TextBlock Name="sbHeight" Text="0.0 m" FontWeight="SemiBold" FontSize="11" Margin="0,0,14,0" />
+                    <TextBlock Text="Area: " Foreground="{StaticResource TextSecondary}" FontSize="11" />
+                    <TextBlock Name="sbArea" Text="0.0 m²" FontWeight="SemiBold" FontSize="11" Margin="0,0,14,0" />
+                </StackPanel>
+
+                <TextBlock Grid.Column="2" Name="sbTime" Text="Gen Time: 0 ms" Foreground="{StaticResource TextSecondary}" FontSize="11" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

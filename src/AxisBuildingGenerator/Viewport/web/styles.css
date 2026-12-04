@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #16181b;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    color: #e0e4eb;
+}
+
+#viewport-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#webgl-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Viewport HUD Overlays */
+.hud-overlay {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-top-left {
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 60%;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.hud-top-right {
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.hud-bottom-left {
+    bottom: 14px;
+    left: 14px;
+    font-size: 11px;
+    color: #727b8e;
+    background: rgba(18, 20, 24, 0.75);
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+}
+
+.hud-btn {
+    background: rgba(26, 29, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #b8c0d1;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hud-btn:hover {
+    background: rgba(45, 52, 64, 0.95);
+    color: #ffffff;
+    border-color: rgba(0, 180, 255, 0.5);
+}
+
+.hud-btn.active {
+    background: #007acc;
+    color: #ffffff;
+    border-color: #0098ff;
+    box-shadow: 0 0 10px rgba(0, 150, 255, 0.4);
+}
+
+.hud-group {
+    display: flex;
+    background: rgba(22, 25, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 3px;
+    gap: 2px;
+    backdrop-filter: blur(10px);
+}
+
+.hud-group .hud-btn {
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+/* Spinner */
+#loading-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(18, 20, 24, 0.9);
+    padding: 16px 24px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
+}
+
+.spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #00b4ff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

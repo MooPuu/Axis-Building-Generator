@@ -1,0 +1,20 @@
+# Build Outputs & IDE Artifacts
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+*.cache
+test_exports/
+*.log
+
+# Local Reference Archives & Prep Utilities
+resources and refernces/
+tools/
+scripts/
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini

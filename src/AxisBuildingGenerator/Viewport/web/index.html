@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axis Viewport</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="three.min.js"></script>
+    <script src="OrbitControls.js"></script>
+</head>
+<body>
+    <div id="viewport-container">
+        <canvas id="webgl-canvas"></canvas>
+
+        <!-- Viewport Top Left: Render Mode & Camera Presets -->
+        <div class="hud-overlay hud-top-left">
+            <div class="hud-group">
+                <button class="hud-btn active" data-mode="shaded" title="PBR Shaded">Shaded</button>
+                <button class="hud-btn" data-mode="wireframe" title="Wireframe Mesh">Wire</button>
+                <button class="hud-btn" data-mode="clay" title="Studio Clay">Clay</button>
+                <button class="hud-btn" data-mode="normals" title="Surface Normals">Normals</button>
+            </div>
+            <div class="hud-group">
+                <button class="hud-btn" data-cam="iso" title="Isometric 3/4 View">Iso</button>
+                <button class="hud-btn" data-cam="front" title="Front Elevation">Front</button>
+                <button class="hud-btn" data-cam="side" title="Side Elevation">Side</button>
+                <button class="hud-btn" data-cam="top" title="Top Plan View">Top</button>
+            </div>
+        </div>
+
+        <!-- Viewport Top Right: Camera & Inspection Tools -->
+        <div class="hud-overlay hud-top-right">
+            <button id="btn-reset-cam" class="hud-btn" title="Focus Camera on Building">⌖ Focus View</button>
+            <button id="btn-turntable" class="hud-btn" title="Toggle Turntable Auto-Spin">↻ Auto-Spin</button>
+            <button id="btn-toggle-grid" class="hud-btn active" title="Toggle Metric Grid">⊞ Ground Grid</button>
+            <button id="btn-toggle-scale" class="hud-btn" title="Toggle 1.75m Human Scale Reference">🧍 Scale Ref (1.75m)</button>
+            <button id="btn-snapshot" class="hud-btn" title="Save Viewport Screenshot (PNG)">📸 Snapshot</button>
+        </div>
+
+        <!-- Viewport Bottom Left: Status -->
+        <div class="hud-overlay hud-bottom-left">
+            <span>DirectX/WebGL PBR • Left Drag: Rotate • Right Drag: Pan • Wheel: Zoom</span>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading-overlay">
+            <div class="spinner"></div>
+            <span style="font-size: 12px; color: #b8c0d1;">Generating Geometry...</span>
+        </div>
+    </div>
+
+    <script src="viewport.js"></script>
+</body>
+</html>
