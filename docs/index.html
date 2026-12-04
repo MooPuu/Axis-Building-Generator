@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axis Building Generator — Next-Gen Native Procedural 3D Architecture &amp; PBR Suite</title>
+  <meta name="description" content="Next-Gen Native Procedural 3D Architecture, PBR Facade, Streetscape &amp; Environmental Decay Suite for Game Developers &amp; 3D Artists. Built with C# (.NET 9), WPF, and Three.js.">
+  <meta name="keywords" content="Procedural Building Generator, 3D Architecture, glTF 2.0, GLB Exporter, PBR Facades, Game Development, Godot, Unreal Engine, Unity, Three.js, WebGL, Axis Tools">
+  <meta name="author" content="Mahdi Kareem">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Axis Building Generator — Next-Gen Procedural 3D Architecture Suite">
+  <meta property="og:description" content="Author watertight 3D buildings, 12 architectural styles, streetscapes, and environmental decay with 1-click binary GLB &amp; OBJ export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moopuu.github.io/Axis-Building-Generator/">
+  <meta property="og:image" content="screenshots/overview.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Effects -->
+  <div class="glow-sphere glow-1"></div>
+  <div class="glow-sphere glow-2"></div>
+  <div class="glow-sphere glow-3"></div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-link">
+        <div class="brand-icon-wrapper">
+          <img src="assets/logo.svg" alt="Axis Building Generator Logo" class="brand-icon" width="26" height="26">
+        </div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <span class="brand-name">Axis Building Generator</span>
+            <span class="brand-tag">v1.0.0</span>
+          </div>
+          <span class="brand-author">Made By Mahdi Kareem &copy; 2026</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#engines">Export Pipelines</a>
+        <a href="#comparison">Benchmarks</a>
+        <a href="#downloads">Downloads</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/MooPuu/Axis-Building-Generator" target="_blank" rel="noopener" class="btn btn-secondary btn-nav-icon" title="View Source on GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#downloads" class="btn btn-primary btn-sm">Download v1.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="overview">
+    <div class="container hero-container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Version 1.0.0 Available Now</span>
+        <span class="badge-pill">Native .NET 9 + DirectX/WebGL2</span>
+      </div>
+
+      <h1 class="hero-title">
+        The Next-Gen Native <br>
+        <span class="text-gradient">Procedural 3D Architecture</span> Studio
+      </h1>
+
+      <p class="hero-subtitle">
+        Generate watertight 3D buildings in milliseconds across 12 architectural styles, 12 footprint shapes (including custom 2D sketching), stepped terraces, streetscapes, and abandoned or post-apocalyptic decay states — with 1-click binary GLB, glTF 2.0, and textured OBJ export.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#downloads" class="btn btn-primary btn-lg">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span>Download for Windows</span>
+          </div>
+          <span class="btn-subtext">v1.0.0 &bull; Lite 1K Portable &bull; Ultra 4K Studio</span>
+        </a>
+        <a href="#screenshots" class="btn btn-secondary btn-lg">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Explore Features &amp; Showcase</span>
+          </div>
+          <span class="btn-subtext">Real-Time PBR 3D Viewport</span>
+        </a>
+      </div>
+
+      <!-- Hero App Preview Mockup -->
+      <div class="hero-preview-frame">
+        <div class="window-header">
+          <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="window-title">Axis Building Generator — v1.0.0</div>
+          <div class="window-badge">Hardware-Accelerated PBR &amp; C# Core</div>
+        </div>
+        <div class="window-body">
+          <img src="screenshots/overview.png" alt="Axis Building Generator 3D Viewport" class="hero-mockup-img" id="heroImage">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics Ribbon -->
+  <section class="stats-ribbon">
+    <div class="container stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">&lt; 15 ms</div>
+        <div class="stat-label">Real-Time Mesh Generation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">12 Styles</div>
+        <div class="stat-label">Haussmann to Cyberpunk &amp; Diagrid</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4K CC0 PBR</div>
+        <div class="stat-label">Built-In &amp; Custom Texture Pipeline</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">GLB &amp; OBJ</div>
+        <div class="stat-label">Godot, Unreal Engine 5 &amp; Unity Ready</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Screenshot Showcase -->
+  <section class="section screenshots-section" id="screenshots">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Preview</span>
+        <h2 class="section-title">Engineered for Game Worlds &amp; ArchViz</h2>
+        <p class="section-subtitle">Switch seamlessly between pristine classical architecture, neon-lit cyberpunk towers, post-apocalyptic ruins, and clean game-ready LOD meshes.</p>
+      </div>
+
+      <!-- Showcase Tabs -->
+      <div class="showcase-tabs">
+        <button class="showcase-tab active" data-img="screenshots/overview.png" data-desc="Parisian Haussmann L-Shape massing with Mansard zinc dormers, ground colonnade arcade, perimeter sidewalk, and streetlamps.">
+          <span>PBR Studio Overview</span>
+        </button>
+        <button class="showcase-tab" data-img="screenshots/decay.png" data-desc="Post-Apocalyptic Ruin condition with collapsed rooftop crater breach, twisted steel beams, boarded windows, climbing ivy, and fallen rubble.">
+          <span>Decay &amp; Ruins</span>
+        </button>
+        <button class="showcase-tab" data-img="screenshots/night-city.png" data-desc="Cyberpunk Neo-Tokyo High-Poly tower in Night Neon City mode with glowing holo-banners, wet rain reflections, and 3D parallax lit interiors.">
+          <span>Night Neon City</span>
+        </button>
+        <button class="showcase-tab" data-img="screenshots/wireframe.png" data-desc="Futuristic Diagrid octagonal tower with Art Deco stepped spire in live wireframe topology inspection mode.">
+          <span>Topology &amp; Wireframe</span>
+        </button>
+      </div>
+
+      <!-- Showcase Screen Display -->
+      <div class="showcase-display">
+        <div class="display-container">
+          <img src="screenshots/overview.png" alt="Showcase Screen" id="showcaseImage" class="showcase-img">
+          <div class="showcase-overlay">
+            <span id="showcaseCaption">Parisian Haussmann L-Shape massing with Mansard zinc dormers, ground colonnade arcade, perimeter sidewalk, and streetlamps.</span>
+            <button class="btn btn-sm btn-secondary" id="btnZoom">Click to Enlarge</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features Grid -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Powerful Capabilities</span>
+        <h2 class="section-title">Complete Procedural Urban Architecture</h2>
+        <p class="section-subtitle">Zero node-graph complexity. Zero subscription lock-in. Instant watertight geometry directly on your desktop.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3>12 Footprints + 2D Polygon Sketcher</h3>
+          <p>Generate Rectangles, L/U/T/H-Shapes, Courtyards, Crosses, Trapezoids, Hexagons, Octagons, Chamfered Corners, or draw custom footprints on a 1m snap grid.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3>12 Authentic Architectural Styles</h3>
+          <p>Modern Commercial, European Historic, Kowloon Urban, Industrial Brick, Japanese Minka, Nordic Timber, Art Deco, Cyberpunk, Haussmann, Brutalist, Diagrid, and Victorian.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <h3>Normal, Abandoned &amp; Ruin States</h3>
+          <p>Simulate boarded windows, climbing ivy tendrils, collapsed rooftop craters, exposed rusted steel I-beams, fallen concrete rubble, and biological moss reclamation.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/>
+            </svg>
+          </div>
+          <h3>Dynamic Weather &amp; Parallax Rooms</h3>
+          <p>Real-time snow accumulation, rain wetness, architectural edge grime, 4 time-of-day sun presets, and 3D interior room parallax shaders on lit night windows.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+            </svg>
+          </div>
+          <h3>7 Rooftops, Escapes &amp; Streetscapes</h3>
+          <p>Flat parapets with HVAC/antennas, pitched gable/hip, Mansard dormers, Art Deco spires, rooftop gardens, helipads, fire escapes, ground arcades, and sidewalks with lamps.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <h3>4 LOD Tiers &amp; Batch GLB Export</h3>
+          <p>Switch from sub-10K triangle Game-Ready LODs to detailed High-Poly ArchViz meshes. Export single assets or 5x randomized city packs in binary GLB, glTF 2.0, or OBJ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export Pipelines Deep-Dive -->
+  <section class="section" id="engines">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">3D Asset Pipelines</span>
+        <h2 class="section-title">Drop Directly Into Any Game Engine</h2>
+        <p class="section-subtitle">Clean material submeshes, finite normals, scaled UVs, and embedded PBR textures with zero post-cleanup.</p>
+      </div>
+
+      <div class="engine-grid">
+        <div class="engine-card">
+          <div class="engine-header">
+            <div class="engine-logo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="engine-title">Binary glTF 2.0 (.glb) &amp; Self-Contained .gltf</div>
+              <div class="engine-subtitle">Godot 4 &bull; Unreal Engine 5 &bull; Unity &bull; WebGL</div>
+            </div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">
+            Spec-compliant glTF 2.0 binary container packing multi-primitive submeshes, PBR metallic-roughness factors, window alpha blending, and diffuse maps into a single file.
+          </p>
+          <ul class="engine-specs">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Embedded PBR Textures:</strong> Packs active wall, roof, concrete, wood, or custom uploaded diffuse maps directly inside the <code>.glb</code> binary chunk.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Semantic Material Slots:</strong> Separates <code>Wall_PBR</code>, <code>Window_Glass</code>, <code>Wall_Trim</code>, <code>Trim_Metal</code>, <code>Roof_Stone</code>, and decay layers for instant engine shader swaps.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>5x Batch City Variation Mode:</strong> One click generates and exports 5 distinct seed/height variations plus companion <code>.axis.json</code> presets.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="engine-card">
+          <div class="engine-header">
+            <div class="engine-logo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="engine-title">Wavefront OBJ + Texture-Linked MTL</div>
+              <div class="engine-subtitle">Universal DCC &amp; ArchViz Interchange</div>
+            </div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">
+            Clean indexed Wavefront geometry paired with automatic companion texture folder export and pre-linked <code>map_Kd</code> material definitions.
+          </p>
+          <ul class="engine-specs">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Custom PBR Upload Support:</strong> Load your own diffuse, normal, and roughness maps (auto-detected by suffix) and export them automatically with the mesh.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Watertight Setback Terraces:</strong> Solid triangulated polygon floor and terrace slabs prevent light leaks and hollow gaps at any setback depth.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>JSON Preset Profiles:</strong> Save, version-control, and share exact building recipes as lightweight <code>.axis.json</code> files with full Undo/Redo history.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Matrix -->
+  <section class="section comparison-section" id="comparison">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Performance Benchmark</span>
+        <h2 class="section-title">Built for Speed &amp; Zero Friction</h2>
+        <p class="section-subtitle">Native C# SIMD vector math + zero-allocation serialization delivers sub-15ms building synthesis.</p>
+      </div>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="highlight-col">Axis Building Generator (v1.0)</th>
+              <th>Node-Based DCC Setups</th>
+              <th>Enterprise Procedural Suites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mesh Synthesis Speed</strong></td>
+              <td class="highlight-col"><strong>1 ms – 15 ms (Real-Time)</strong></td>
+              <td>200 ms – 4,000 ms</td>
+              <td>500 ms – 3,000 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Learning Curve</strong></td>
+              <td class="highlight-col"><strong>Zero Setup (Instant Sliders &amp; Presets)</strong></td>
+              <td>Complex geometry graphs</td>
+              <td>Rule scripting required</td>
+            </tr>
+            <tr>
+              <td><strong>Built-In Decay &amp; Ruin States</strong></td>
+              <td class="highlight-col"><strong>Native (Normal / Abandoned / Post-Apocalyptic)</strong></td>
+              <td>Manual kitbashing</td>
+              <td>Custom rule authoring</td>
+            </tr>
+            <tr>
+              <td><strong>4 Game-Ready LOD Tiers</strong></td>
+              <td class="highlight-col"><strong>1-Click (GameReady / Low / Med / High)</strong></td>
+              <td>Manual decimation</td>
+              <td>Rule-dependent</td>
+            </tr>
+            <tr>
+              <td><strong>Embedded Binary GLB Export</strong></td>
+              <td class="highlight-col"><strong>Native 1-Click + 5x Batch Pack</strong></td>
+              <td>Multi-step export</td>
+              <td>Exporter license</td>
+            </tr>
+            <tr>
+              <td><strong>License &amp; Pricing</strong></td>
+              <td class="highlight-col"><strong>100% Free &amp; Open Source (MIT)</strong></td>
+              <td>Varies / Paid packs</td>
+              <td>Commercial ($2,000+/yr)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloads Section -->
+  <section class="section downloads-section" id="downloads">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Production Releases</span>
+        <h2 class="section-title">Download Axis Building Generator v1.0.0</h2>
+        <p class="section-subtitle">Select your preferred Windows x64 portable package. Zero telemetry, zero subscriptions, 100% offline execution.</p>
+      </div>
+
+      <div class="downloads-grid">
+        <!-- Lite Portable -->
+        <div class="download-card featured">
+          <div class="card-badge">Fastest Download</div>
+          <div class="download-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+          </div>
+          <h3>Standalone Portable (1K PBR)</h3>
+          <p class="download-desc">Compact portable Windows x64 build with 512px &amp; 1K PBR textures and all 20 modular 3D props included. Unzip and run <code>AxisBuildingGenerator.exe</code>.</p>
+          <div class="download-meta">
+            <div><span class="size-tag">Size:</span> ~45.5 MB &bull; Windows 10 / 11 (x64)</div>
+            <div>SHA256: <code>38E19B2F408AA44E8AAFF311B255C3C75686B3B95884F004E2C6A1D9314197D4</code></div>
+          </div>
+          <a href="https://github.com/MooPuu/Axis-Building-Generator/releases/download/v1.0.0/Axis-Building-Generator_1.0.0_Lite_Portable.zip" class="btn btn-primary btn-block">
+            Download Portable (1K Edition)
+          </a>
+        </div>
+
+        <!-- Ultra 4K Studio Portable -->
+        <div class="download-card">
+          <div class="download-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3>Ultra 4K Studio Edition</h3>
+          <p class="download-desc">Complete ArchViz portable package bundling all 512px, 1K, 2K, and Ultra 4K CC0 PBR material maps for close-up architectural rendering.</p>
+          <div class="download-meta">
+            <div><span class="size-tag">Size:</span> ~222.2 MB &bull; Windows 10 / 11 (x64)</div>
+            <div>SHA256: <code>0719A097A72352032BF2B0CE7FE1AB1E24B93F5B15CF7E28E4F9133922872F72</code></div>
+          </div>
+          <a href="https://github.com/MooPuu/Axis-Building-Generator/releases/download/v1.0.0/Axis-Building-Generator_1.0.0_Ultra_4K_Portable.zip" class="btn btn-secondary btn-block">
+            Download Ultra 4K Studio ZIP
+          </a>
+        </div>
+      </div>
+
+      <div class="system-reqs">
+        <p><strong>System Requirements:</strong> 64-bit Windows 10 or Windows 11 with .NET 9 Desktop Runtime and Microsoft Edge WebView2 runtime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged screenshot" id="lightboxImg">
+      <button class="lightbox-close" id="lightboxClose" title="Close Lightbox">&times;</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/Axis%20Tools%20Dark.png" alt="Axis Tools" class="footer-brand-logo">
+          <span class="footer-app-name">Axis Building Generator</span>
+        </div>
+        <p class="footer-tagline">The Open Source Game-Dev Stack &bull; Made by Mahdi Kareem &copy; 2026</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MooPuu/Axis-Terrain-Lab" target="_blank" rel="noopener">Axis Terrain Lab</a>
+        <a href="https://github.com/MooPuu/Axis-Texture-Lab" target="_blank" rel="noopener">Axis Texture Lab</a>
+        <a href="https://github.com/MooPuu/Axis-Sfx-Lab" target="_blank" rel="noopener">Axis SFX Lab</a>
+        <a href="https://github.com/MooPuu/Axis-Map-Generator" target="_blank" rel="noopener">Axis Map Generator</a>
+        <a href="https://github.com/MooPuu/Axis-Building-Generator" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/MooPuu/Axis-Building-Generator/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

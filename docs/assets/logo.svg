@@ -1,0 +1,26 @@
+<svg width="785" height="670" viewBox="0 0 785 670" xmlns="http://www.w3.org/2000/svg">
+  <!-- Axis Tools Rounded Navy Container -->
+  <rect x="0" y="0" width="785" height="670" rx="112" fill="#0B3041"/>
+
+  <!-- Left & Right Flanking Architectural Towers (#156082) -->
+  <path d="M135 535 L135 225 L165 225 L165 190 L255 190 L255 225 L285 225 L285 535 Z" fill="#156082"/>
+  <path d="M500 535 L500 225 L530 225 L530 190 L620 190 L620 225 L650 225 L650 535 Z" fill="#156082"/>
+
+  <!-- Subtle Architectural Window Ribs on Flanking Towers -->
+  <rect x="165" y="255" width="24" height="230" rx="4" fill="#0B3041" opacity="0.55"/>
+  <rect x="215" y="255" width="24" height="230" rx="4" fill="#0B3041" opacity="0.55"/>
+  <rect x="546" y="255" width="24" height="230" rx="4" fill="#0B3041" opacity="0.55"/>
+  <rect x="596" y="255" width="24" height="230" rx="4" fill="#0B3041" opacity="0.55"/>
+
+  <!-- Central Stepped Skyscraper Spire (#FF0000) -->
+  <path d="M262 555 L262 245 L302 245 L302 175 L348 175 L348 125 L382 125 L382 72 L403 72 L403 125 L437 125 L437 175 L483 175 L483 245 L523 245 L523 555 Z" fill="#FF0000"/>
+
+  <!-- Ground Plinth Horizon Bar -->
+  <rect x="105" y="535" width="575" height="24" rx="12" fill="#156082"/>
+  <rect x="240" y="535" width="305" height="24" rx="12" fill="#FF0000"/>
+
+  <!-- Signature Axis Tools Central Geometric Emblem -->
+  <polygon points="365,335 420,335 488,403 420,471 365,471 297,403" fill="#0B3041"/>
+  <polygon points="370,348 415,348 470,403 415,458 370,458 315,403" fill="#FFFFFF"/>
+  <polygon points="373,355 412,355 461,403 412,451 373,451 324,403" fill="#0B3041"/>
+</svg>
